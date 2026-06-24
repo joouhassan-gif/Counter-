@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A gorgeous, fully customizable countdown timer application with multiple premium themes, progress circles, and built-in celebration effects.">
+  <title>Premium Countdown Timer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Celebration Confetti Overlay -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Ambient background glow elements -->
+  <div class="bg-glow-1"></div>
+  <div class="bg-glow-2"></div>
+
+  <!-- Main Countdown Container -->
+  <div class="container" id="countdown-container">
+    
+    <!-- Settings Toggle Button -->
+    <button class="settings-toggle" id="open-settings" aria-label="Open settings">
+      <svg viewBox="0 0 24 24">
+        <path d="M19.43 12.98c.04-.32.07-.64.07-.98s-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.3-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65C14.46 2.18 14.25 2 14 2h-4c-.25 0-.46.18-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1c-.23-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.07.65-.07.98s.03.66.07.98l-2.11 1.65c-.19.15-.24.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.23.09.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.65zM12 15.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5z"/>
+      </svg>
+    </button>
+
+    <!-- Header Section -->
+    <div class="header">
+      <h1 id="display-title">365 Day Countdown</h1>
+      <div class="subtitle" id="display-subtitle">Time Remaining</div>
+    </div>
+
+    <!-- Growing Tree Stage Visual + Framed Portrait -->
+    <div class="tree-panel" id="tree-stage-panel">
+
+      <!-- Tragic Framed Portrait -->
+      <div class="portrait-frame">
+        <div class="portrait-inner">
+          <img src="portrait.jpg" alt="Portrait" class="portrait-img">
+        </div>
+        <div class="portrait-ribbon">In Memory</div>
+      </div>
+
+      <!-- Tree + Progress -->
+      <div class="tree-side">
+        <div class="tree-image-container">
+          <img id="tree" src="tree1.png" alt="Growing Tree Stage">
+        </div>
+        <div class="progress-bar-container">
+          <div class="progress-info">
+            <span>Tree Growth Progress</span>
+            <span id="progressText">Progress: 0.00%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Active Timer State -->
+    <div class="grid" id="timer-grid">
+      <!-- Months -->
+      <div class="box">
+        <div class="circle-container">
+          <svg class="circle-svg">
+            <circle class="circle-bg" cx="45" cy="45" r="40"></circle>
+            <circle class="circle-progress" id="ring-months" cx="45" cy="45" r="40"></circle>
+          </svg>
+          <div class="number" id="months">0</div>
+        </div>
+        <div class="label">Months</div>
+      </div>
+
+      <!-- Weeks -->
+      <div class="box">
+        <div class="circle-container">
+          <svg class="circle-svg">
+            <circle class="circle-bg" cx="45" cy="45" r="40"></circle>
+            <circle class="circle-progress" id="ring-weeks" cx="45" cy="45" r="40"></circle>
+          </svg>
+          <div class="number" id="weeks">0</div>
+        </div>
+        <div class="label">Weeks</div>
+      </div>
+
+      <!-- Days -->
+      <div class="box">
+        <div class="circle-container">
+          <svg class="circle-svg">
+            <circle class="circle-bg" cx="45" cy="45" r="40"></circle>
+            <circle class="circle-progress" id="ring-days" cx="45" cy="45" r="40"></circle>
+          </svg>
+          <div class="number" id="days">0</div>
+        </div>
+        <div class="label">Days</div>
+      </div>
+
+      <!-- Hours -->
+      <div class="box">
+        <div class="circle-container">
+          <svg class="circle-svg">
+            <circle class="circle-bg" cx="45" cy="45" r="40"></circle>
+            <circle class="circle-progress" id="ring-hours" cx="45" cy="45" r="40"></circle>
+          </svg>
+          <div class="number" id="hours">0</div>
+        </div>
+        <div class="label">Hours</div>
+      </div>
+
+      <!-- Minutes -->
+      <div class="box">
+        <div class="circle-container">
+          <svg class="circle-svg">
+            <circle class="circle-bg" cx="45" cy="45" r="40"></circle>
+            <circle class="circle-progress" id="ring-minutes" cx="45" cy="45" r="40"></circle>
+          </svg>
+          <div class="number" id="minutes">0</div>
+        </div>
+        <div class="label">Minutes</div>
+      </div>
+
+      <!-- Seconds -->
+      <div class="box">
+        <div class="circle-container">
+          <svg class="circle-svg">
+            <circle class="circle-bg" cx="45" cy="45" r="40"></circle>
+            <circle class="circle-progress" id="ring-seconds" cx="45" cy="45" r="40"></circle>
+          </svg>
+          <div class="number" id="seconds">0</div>
+        </div>
+        <div class="label">Seconds</div>
+      </div>
+    </div>
+
+    <!-- Timer Completed State -->
+    <div class="completed-container" id="completed-view">
+      <h2 id="completion-title">Timer Completed! 🎉</h2>
+      <p id="completion-subtitle">Congratulations, you have reached your target date!</p>
+      <button class="reset-btn" id="reset-timer">Reset Countdown</button>
+    </div>
+
+  </div>
+
+  <!-- Settings Popup Modal -->
+  <div class="overlay" id="settings-overlay"></div>
+  <div class="panel" id="settings-panel">
+    <div class="panel-header">
+      <div class="panel-title">Countdown Settings</div>
+      <button class="close-btn" id="close-settings">&times;</button>
+    </div>
+
+    <div class="form-group">
+      <label for="input-title">Countdown Title</label>
+      <input type="text" id="input-title" placeholder="E.g., 365 Day Countdown">
+    </div>
+
+    <div class="form-group">
+      <label for="input-date">Target Date & Time</label>
+      <input type="datetime-local" id="input-date">
+    </div>
+
+    <div class="form-group">
+      <label>Visual Style Theme</label>
+      <div class="theme-options">
+        <button class="theme-btn active" data-theme-name="midnight">
+          <span class="theme-color-dot" style="background: #3b82f6;"></span>
+          <span class="theme-btn-label">Midnight</span>
+        </button>
+        <button class="theme-btn" data-theme-name="aurora">
+          <span class="theme-color-dot" style="background: #14b8a6;"></span>
+          <span class="theme-btn-label">Aurora</span>
+        </button>
+        <button class="theme-btn" data-theme-name="sunset">
+          <span class="theme-color-dot" style="background: #f43f5e;"></span>
+          <span class="theme-btn-label">Sunset</span>
+        </button>
+        <button class="theme-btn" data-theme-name="solar">
+          <span class="theme-color-dot" style="background: #f59e0b;"></span>
+          <span class="theme-btn-label">Solar</span>
+        </button>
+        <button class="theme-btn" data-theme-name="peach">
+          <span class="theme-color-dot" style="background: #fb923c;"></span>
+          <span class="theme-btn-label">Peach</span>
+        </button>
+        <button class="theme-btn" data-theme-name="navy">
+          <span class="theme-color-dot" style="background: #1e3a8a;"></span>
+          <span class="theme-btn-label">Navy</span>
+        </button>
+        <button class="theme-btn" data-theme-name="gray">
+          <span class="theme-color-dot" style="background: #6b7280;"></span>
+          <span class="theme-btn-label">Gray</span>
+        </button>
+        <button class="theme-btn" data-theme-name="lavender">
+          <span class="theme-color-dot" style="background: #a78bfa;"></span>
+          <span class="theme-btn-label">Lavender</span>
+        </button>
+      </div>
+    </div>
+
+    <button class="save-btn" id="save-settings">Apply & Save</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
